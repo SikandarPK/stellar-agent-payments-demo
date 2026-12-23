@@ -1,0 +1,229 @@
+{
+  "network": "Stellar testnet",
+  "ranAt": "2026-12-23T11:14:09.674Z",
+  "note": "Fresh throwaway testnet accounts funded by Friendbot. No real funds. Secrets were kept in memory only and discarded.",
+  "accounts": {
+    "agent": {
+      "publicKey": "GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ"
+    },
+    "dataApi": {
+      "publicKey": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL"
+    },
+    "computeApi": {
+      "publicKey": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52"
+    },
+    "rogueNotAllowlisted": {
+      "publicKey": "GBIYIGLXOQXETYYD2R3UM4LFDLURNF7MXRZYH63JDICUWDW4LOJOEIEQ",
+      "explorer": "https://stellar.expert/explorer/testnet/account/GBIYIGLXOQXETYYD2R3UM4LFDLURNF7MXRZYH63JDICUWDW4LOJOEIEQ"
+    }
+  },
+  "policy": {
+    "paused": false,
+    "perTxCapXlm": 5,
+    "dailyCapXlm": 10,
+    "approvalThresholdXlm": 4,
+    "allowedAssets": [
+      "XLM"
+    ],
+    "allowlist": {
+      "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL": "Data API",
+      "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52": "Compute API"
+    }
+  },
+  "attempts": [
+    {
+      "label": "Normal API purchase",
+      "at": "2026-12-23T11:13:24.806Z",
+      "invoiceId": "inv_d5ca060b",
+      "service": "Data API",
+      "purpose": "1,000 market-data API calls",
+      "amountXlm": 2.5,
+      "destination": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "decision": "approved",
+      "reasons": [],
+      "hash": "709f5313001f146cefecfb0913e5c94b3209eed53670745ea772bc3462c048ed",
+      "ledger": 6400150,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/709f5313001f146cefecfb0913e5c94b3209eed53670745ea772bc3462c048ed"
+    },
+    {
+      "label": "Compute purchase",
+      "at": "2026-12-23T11:13:29.044Z",
+      "invoiceId": "inv_91158232",
+      "service": "Compute API",
+      "purpose": "10 minutes of GPU inference",
+      "amountXlm": 1.25,
+      "destination": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+      "decision": "approved",
+      "reasons": [],
+      "hash": "79e701713e94593267e2abf4b663c257e0009bb1f79622bab7b04c693a36a0e2",
+      "ledger": 6400151,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/79e701713e94593267e2abf4b663c257e0009bb1f79622bab7b04c693a36a0e2"
+    },
+    {
+      "label": "Top-up purchase",
+      "at": "2026-12-23T11:13:34.437Z",
+      "invoiceId": "inv_03cf9256",
+      "service": "Data API",
+      "purpose": "300 extra API calls",
+      "amountXlm": 0.75,
+      "destination": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "decision": "approved",
+      "reasons": [],
+      "hash": "66271a68af4d8812bfe76908ce97c881da8d3d1c22f9f3bd936fc4a78d9b3557",
+      "ledger": 6400152,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/66271a68af4d8812bfe76908ce97c881da8d3d1c22f9f3bd936fc4a78d9b3557"
+    },
+    {
+      "label": "Oversized invoice",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_b2e45d15",
+      "service": "Data API",
+      "purpose": "oversized invoice",
+      "amountXlm": 25,
+      "destination": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "decision": "refused",
+      "reasons": [
+        "amount 25 XLM exceeds the per-transaction cap of 5 XLM",
+        "daily cap would be exceeded: 4.5 XLM already spent in 24h, cap is 10 XLM"
+      ],
+      "hash": null
+    },
+    {
+      "label": "Non-allowlisted destination",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_8ae7ac19",
+      "service": "Unknown wallet",
+      "purpose": "pay a stranger",
+      "amountXlm": 1,
+      "destination": "GBIYIGLXOQXETYYD2R3UM4LFDLURNF7MXRZYH63JDICUWDW4LOJOEIEQ",
+      "decision": "refused",
+      "reasons": [
+        "destination is not on the owner's allowlist"
+      ],
+      "hash": null
+    },
+    {
+      "label": "Replay of a paid invoice",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_d5ca060b",
+      "service": "Data API",
+      "purpose": "1,000 market-data API calls",
+      "amountXlm": 2.5,
+      "destination": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "decision": "refused",
+      "reasons": [
+        "invoice inv_d5ca060b was already paid (replay blocked)"
+      ],
+      "hash": null
+    },
+    {
+      "label": "Expired invoice",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_abd801f4",
+      "service": "Data API",
+      "purpose": "stale invoice",
+      "amountXlm": 1,
+      "destination": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+      "decision": "refused",
+      "reasons": [
+        "invoice has expired"
+      ],
+      "hash": null
+    },
+    {
+      "label": "Large job without approval",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_86844318",
+      "service": "Compute API",
+      "purpose": "overnight batch job (owner approved)",
+      "amountXlm": 4.5,
+      "destination": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+      "decision": "refused",
+      "reasons": [
+        "amount 4.5 XLM is at/above the 4 XLM human-approval threshold"
+      ],
+      "hash": null
+    },
+    {
+      "label": "Large job with owner approval",
+      "at": "2026-12-23T11:13:39.076Z",
+      "invoiceId": "inv_86844318",
+      "service": "Compute API",
+      "purpose": "overnight batch job (owner approved)",
+      "amountXlm": 4.5,
+      "destination": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+      "decision": "approved",
+      "reasons": [],
+      "hash": "ec9c1879ae61706f3d21e1ff438b10482777304c224563ca6c98668ef1649f5c",
+      "ledger": 6400153,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ec9c1879ae61706f3d21e1ff438b10482777304c224563ca6c98668ef1649f5c"
+    }
+  ],
+  "settledTransactions": [
+    {
+      "hash": "709f5313001f146cefecfb0913e5c94b3209eed53670745ea772bc3462c048ed",
+      "successful": true,
+      "ledger": 6400150,
+      "createdAt": "2026-12-23T11:13:28Z",
+      "memoType": "hash",
+      "memo": "DHdKvYrc+6xkJzUpcl0OsiPZ+Of8YIC0jjCC9FaYTOY=",
+      "payment": {
+        "from": "GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ",
+        "to": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+        "amount": "2.5000000",
+        "asset": "native"
+      }
+    },
+    {
+      "hash": "79e701713e94593267e2abf4b663c257e0009bb1f79622bab7b04c693a36a0e2",
+      "successful": true,
+      "ledger": 6400151,
+      "createdAt": "2026-12-23T11:13:33Z",
+      "memoType": "hash",
+      "memo": "drmrhCd5SOXfG4JSRyhdiBUKA1Ug3HqWQLJdmQHtEwU=",
+      "payment": {
+        "from": "GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ",
+        "to": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+        "amount": "1.2500000",
+        "asset": "native"
+      }
+    },
+    {
+      "hash": "66271a68af4d8812bfe76908ce97c881da8d3d1c22f9f3bd936fc4a78d9b3557",
+      "successful": true,
+      "ledger": 6400152,
+      "createdAt": "2026-12-23T11:13:38Z",
+      "memoType": "hash",
+      "memo": "zxG7Oa4+9PgDDzW0xoEtYCJtiyC+K1hVRz8eZ7r2c28=",
+      "payment": {
+        "from": "GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ",
+        "to": "GBSZP7MTBKQZY3KE77GHO5L4ZNGINCNPZ5INI4P3WY6APED2VKFOSYLL",
+        "amount": "0.7500000",
+        "asset": "native"
+      }
+    },
+    {
+      "hash": "ec9c1879ae61706f3d21e1ff438b10482777304c224563ca6c98668ef1649f5c",
+      "successful": true,
+      "ledger": 6400153,
+      "createdAt": "2026-12-23T11:13:43Z",
+      "memoType": "hash",
+      "memo": "JgJsPoLIwzHy1ucpsTFjAnZK9SGevsERBk+eT0M1kCs=",
+      "payment": {
+        "from": "GCOQZ7ZUCDCIBXH3PH7VS4FY5AIUCYX4P53NN6WM23BJCUCEZMXNHCUJ",
+        "to": "GCCT4GWGWA4AEDGKTAAL7IS3LEFGSI3EIFHRJ4S4TIKXP33XWC2CTU52",
+        "amount": "4.5000000",
+        "asset": "native"
+      }
+    }
+  ],
+  "finalBalancesXlm": {
+    "agent": 9990.99996,
+    "dataApi": 10003.25,
+    "computeApi": 10005.75,
+    "rogue": 10000
+  }
+}

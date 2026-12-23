@@ -1,0 +1,21 @@
+{
+  "name": "stellar-agent-payments-demo",
+  "version": "1.0.0",
+  "description": "Policy-guarded AI agent payments on Stellar testnet: budgets, allowlists, invoice hashes and a verifiable audit trail.",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo-testnet.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
