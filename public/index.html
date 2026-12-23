@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Agent Payments — policy-guarded agent wallet</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--line:#26305a;--text:#e8ecff;--muted:#9aa6d8;--ok:#2ee6a8;--bad:#ff7a90;--accent:#7c5cff}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:2.2rem 1.2rem 1rem;max-width:980px;margin:auto}
+  h1{margin:.2rem 0;font-size:1.9rem} .sub{color:var(--muted);max-width:46rem;line-height:1.5}
+  main{max-width:980px;margin:auto;padding:0 1.2rem 3rem;display:grid;gap:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+  .stat b{font-size:1.4rem;display:block} .stat span{color:var(--muted);font-size:.85rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem} th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .paid{color:var(--ok);font-weight:700}.refused{color:var(--bad);font-weight:700}
+  a{color:#b7a6ff} code{word-break:break-all;font-size:.8rem;color:var(--muted)}
+  label{display:block;margin:.6rem 0 .25rem;color:var(--muted);font-size:.9rem}
+  input[type=number]{width:100%;padding:.55rem;border-radius:8px;border:1px solid var(--line);background:#0e1430;color:var(--text)}
+  .row{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.7rem}
+  button{margin-top:1rem;background:var(--accent);color:#fff;border:0;padding:.65rem 1.3rem;border-radius:9px;font-weight:700;cursor:pointer}
+  #verdict{margin-top:1rem;padding:.8rem;border-radius:9px;background:#0e1430;min-height:2.6rem}
+</style>
+</head>
+<body>
+<header>
+  <div style="color:var(--muted)">Stellar Hacks: Full Orbit · Stellar testnet</div>
+  <h1>🤖💸 Policy-Guarded Agent Payments</h1>
+  <p class="sub">AI agents need to pay for APIs and compute by themselves — but owners need hard limits.
+  This agent wallet signs a Stellar payment only when the owner's policy allows it: destination allowlist,
+  per-transaction cap, rolling 24h budget, human approval for large jobs, replay/expiry protection and a kill switch.
+  Every invoice hash rides in the transaction memo, so each payment is publicly auditable.</p>
+</header>
+<main>
+  <section class="card"><h2>Owner policy</h2><div class="grid" id="policy"></div></section>
+  <section class="card"><h2>Live testnet run — every decision</h2><div id="attempts">Loading proof…</div>
+    <p id="balances" style="color:var(--muted)"></p></section>
+  <section class="card">
+    <h2>Try the policy engine</h2>
+    <p style="color:var(--muted)">Same code the agent signs with. Change the numbers and see the verdict.</p>
+    <div class="grid">
+      <div><label>Invoice amount (XLM)</label><input type="number" id="amount" value="2.5" step="0.25" min="0"></div>
+      <div><label>Already spent in last 24h (XLM)</label><input type="number" id="spent" value="0" step="0.5" min="0"></div>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="allowlisted" checked> Destination allowlisted</label>
+      <label><input type="checkbox" id="approved"> Human approved</label>
+      <label><input type="checkbox" id="paused"> Kill switch on</label>
+    </div>
+    <button id="run">Evaluate payment</button>
+    <div id="verdict">Press evaluate.</div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/api/proof').then(r=>r.json()).then(p=>{
+  if(p.error){$('attempts').textContent=p.error;return}
+  const pol=p.policy;
+  $('policy').innerHTML=[['Per-transaction cap',pol.perTxCapXlm+' XLM'],['Rolling 24h budget',pol.dailyCapXlm+' XLM'],
+    ['Human approval at/above',pol.approvalThresholdXlm+' XLM'],['Allowlisted services',Object.values(pol.allowlist).join(' + ')]]
+    .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('attempts').innerHTML='<table><tr><th>Decision</th><th>Invoice</th><th>Amount</th><th>Proof / reason</th></tr>'+
+    p.attempts.map(a=>`<tr><td class="${a.decision==='approved'?'paid':'refused'}">${a.decision==='approved'?'✅ PAID':'⛔ REFUSED'}</td>
+      <td>${a.label}<br><code>${a.invoiceId} · ${a.service}</code></td><td>${a.amountXlm} XLM</td>
+      <td>${a.hash?`<a href="${a.explorer}" target="_blank" rel="noopener">tx ${a.hash.slice(0,16)}…</a>`:(a.reasons||[]).join('; ')}</td></tr>`).join('')+'</table>';
+  const b=p.finalBalancesXlm;
+  $('balances').textContent=`Final testnet balances — agent ${b.agent} XLM · Data API ${b.dataApi} XLM · Compute API ${b.computeApi} XLM · non-allowlisted wallet ${b.rogue} XLM (never paid). Ran ${p.ranAt}.`;
+}).catch(e=>$('attempts').textContent='Could not load proof: '+e.message);
+$('run').onclick=async()=>{
+  const r=await fetch('/api/simulate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+    amountXlm:$('amount').value,spentTodayXlm:$('spent').value,allowlisted:$('allowlisted').checked,
+    humanApproved:$('approved').checked,paused:$('paused').checked})});
+  const v=await r.json();
+  $('verdict').innerHTML=v.allowed?'<span class="paid">✅ ALLOWED</span> — the agent may sign this payment.'
+    :'<span class="refused">⛔ REFUSED</span> — '+v.reasons.join('; ');
+};
+</script>
+</body>
+</html>
